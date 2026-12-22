@@ -67,7 +67,8 @@ invariants, and `AR31` (the prefix register, `R` the record and `Repo` the repos
 3. **The link gate**: every internal link resolves, and every guideline is within two links of the
    entry point. Where it lives is a question for the Regent: each app is deletable, so a
    repository-level probe is a new project (`AR9`).
-4. `.gitattributes` pins LF for documents and recorded outputs.
+4. `.gitattributes` pins LF for documents and recorded outputs — **built 2026-12-22, in review**.
+   *Proof:* a clone with `core.eol=crlf` checks every text file out as LF.
 5. bUnit joins the `_PROBE` tooling in `Directory.Build.props`, so the Razor markup has a gate.
 
 ### Module 4 — adopting an existing codebase

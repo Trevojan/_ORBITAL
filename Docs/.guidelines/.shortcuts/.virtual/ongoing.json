@@ -1,7 +1,7 @@
 {
   "_about": "Work ledger: the first peek on returning to this repository. It points and never copies. Detail lives in .plan/ROADMAP.md.",
   "schema": 1,
-  "updated": "2026-11-07",
+  "updated": "2026-12-22",
   "items": [
     {
       "id": "R0-ORPHANS",
@@ -90,6 +90,17 @@
       "id": "M6",
       "title": "Template expansion candidates, AR9 applies",
       "state": "backlog",
+      "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
+    },
+    {
+      "id": "M3.T4",
+      "title": "Module 3 task 4: .gitattributes pins LF for documents and recorded outputs",
+      "state": "review",
+      "who": "agent",
+      "next": "Regent: review the commit on cloud",
+      "where": [
+        ".gitattributes"
+      ],
       "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
     }
   ]

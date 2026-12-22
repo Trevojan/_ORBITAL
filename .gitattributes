@@ -1,2 +1,27 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Line endings are pinned, not left to each machine (roadmap module 3, task 4).
+# Every text file is LF in the repository and in every working tree, whatever
+# core.autocrlf or core.eol a clone runs with, so a document or a recorded
+# output reads the same byte for byte on every platform.
+* text=auto eol=lf
+
+# Documents
+*.md      text eol=lf
+*.svg     text eol=lf
+LICENSE   text eol=lf
+
+# Recorded outputs: compared byte for byte, so a CRLF would read as a change
+*.json    text eol=lf
+*.jsonl   text eol=lf
+
+# Code and build files
+*.cs      text eol=lf diff=csharp
+*.razor   text eol=lf
+*.csproj  text eol=lf
+*.props   text eol=lf
+*.slnx    text eol=lf
+*.css     text eol=lf
+*.html    text eol=lf
+
+# Binaries: never normalised
+*.ico     binary
+*.png     binary
