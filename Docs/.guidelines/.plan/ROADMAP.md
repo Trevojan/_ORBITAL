@@ -69,7 +69,9 @@ invariants, and `AR31` (the prefix register, `R` the record and `Repo` the repos
    repository-level probe is a new project (`AR9`).
 4. `.gitattributes` pins LF for documents and recorded outputs — **built 2026-12-22, in review**.
    *Proof:* a clone with `core.eol=crlf` checks every text file out as LF.
-5. bUnit joins the `_PROBE` tooling in `Directory.Build.props`, so the Razor markup has a gate.
+5. bUnit joins the `_PROBE` tooling in `Directory.Build.props`, so the Razor markup has a gate —
+   **built 2026-12-22, in review**. *Proof:* `BEACON_PROBE` renders `App` and fails when the
+   markup drifts from the columns the engine decided.
 
 ### Module 4 — adopting an existing codebase
 

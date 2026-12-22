@@ -102,6 +102,18 @@
         ".gitattributes"
       ],
       "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
+    },
+    {
+      "id": "M3.T5",
+      "title": "Module 3 task 5: bUnit joins the _PROBE tooling, so the Razor markup has a gate",
+      "state": "review",
+      "who": "agent",
+      "next": "Regent: review the commit on cloud",
+      "where": [
+        "Directory.Build.props",
+        "WEB_ORBITAL/BEACON_PROBE/Markup/SAppMarkupProbe.cs"
+      ],
+      "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
     }
   ]
 }
