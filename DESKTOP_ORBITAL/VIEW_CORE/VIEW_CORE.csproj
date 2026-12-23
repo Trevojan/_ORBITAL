@@ -9,6 +9,11 @@
 		<OutputType>Library</OutputType>
 	</PropertyGroup>
 
+	<!-- The version Photino.Blazor 4.0.13 resolves to, so the panel and the view agree. -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="9.0.1" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<ProjectReference Include="..\VIEW_ENGINE\VIEW_ENGINE.csproj" />
 	</ItemGroup>
