@@ -16,7 +16,7 @@ real dependency. Steps and tasks are derived for one module at a time, when it o
 | The ladder is `M##.D##.T##`, with the phases inside every task, and the exemplar is a blueprint | module 2, below; `AR20`, `AR21`, [`BLUEPRINT_M_01.md`](BLUEPRINT_M_01.md) |
 | No inheritance for reuse, the banned names and the prefix register are norms; every norm has an anchor | `AR28`, `AR29`, `AR31` in [`ARCHITECTURE.md`](../.decisions/ARCHITECTURE.md) |
 | "Services accept `I`, never `M`" has no norm, and the five apps break it by design: each service transforms its own immutable model (`MLedger Ingest(MLedger, …)`, `MEnvelope Seal(MEnvelope)`) | `PHASES.md` §6 carried the rule; measured on 2026-11-07 across the five apps' services |
-| No norm is checked by a machine. Five apps ship ten probe files, and none reads a `.csproj` | AutoRpg's `Seta_aponta_para_dentro` turns `AR3`–`AR5` and `AR8` into a test |
+| Six norms are checked by a machine: `AR3`, `AR4`, `AR5`, `AR8`, `AR28` and `AR29`, in every app's `_PROBE` | module 3, task 1, below; the pattern is AutoRpg's `Seta_aponta_para_dentro` |
 | Nothing checks that a guideline link resolves | Glyph's `link-graph.js` refuses a dead link and a document more than two links from the entry point |
 | Every commit warns that LF will become CRLF | `.gitattributes` holds `* text=auto` and nothing else; AutoRpg pins its oracles to LF |
 | The Razor apps have no gate on their markup | AutoRpg adds bUnit to the `_PROBE` tooling for that reason |
@@ -62,7 +62,8 @@ invariants, and `AR31` (the prefix register, `R` the record and `Repo` the repos
 
 1. **The arrow and the invariants**: each app's `_PROBE` reads the `.csproj` files and refuses
    `AR3`, `AR4`, `AR5` and `AR8`, and reads the sources for `AR28`, `AR29` and, once decided,
-   `AR30`. *Proof:* a planted violation of each fails it.
+   `AR30` — **built 2026-12-23 without `AR30`, in review**: `Convention/` in every `_PROBE`, one copy
+   per app because every app is independently deletable. *Proof:* a planted violation of each fails it.
 2. **Recognisers** for the retired forms: `DC#` and the Classic paths outside the acts and the attic.
 3. **The link gate**: every internal link resolves, and every guideline is within two links of the
    entry point. Where it lives is a question for the Regent: each app is deletable, so a

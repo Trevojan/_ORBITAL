@@ -93,6 +93,21 @@
       "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
     },
     {
+      "id": "M3.T1",
+      "title": "Module 3 task 1: every _PROBE refuses a breach of AR3, AR4, AR5, AR8, AR28 and AR29; AR30 waits for the Regent",
+      "state": "review",
+      "who": "agent",
+      "next": "Regent: review the commits on cloud; decide how AR30 reads (ROADMAP §2)",
+      "where": [
+        "API_ORBITAL/SATELLITE_PROBE/Convention/",
+        "DATA_ORBITAL/VAULT_PROBE/Convention/",
+        "DESKTOP_ORBITAL/VIEW_PROBE/Convention/",
+        "MIDDLEWARE_ORBITAL/RELAY_PROBE/Convention/",
+        "WEB_ORBITAL/BEACON_PROBE/Convention/"
+      ],
+      "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
+    },
+    {
       "id": "M3.T4",
       "title": "Module 3 task 4: .gitattributes pins LF for documents and recorded outputs",
       "state": "review",
