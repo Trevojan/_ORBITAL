@@ -14,6 +14,7 @@ referenced as `TESTS §<section>`.
 | `_PROBE` | n/a | It is the prover. |
 
 One `_PROBE` per app, named for the app's concept, covering that app's `_ENGINE` and `_CORE`.
+`GUIDELINES_PROBE`, at the root, covers the documents, which belong to no app (`ADR-016`).
 
 ## Norms
 

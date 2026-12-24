@@ -30,4 +30,7 @@
     <Project Path="WEB_ORBITAL/WEB_PANEL/WEB_PANEL.csproj" />
     <Project Path="WEB_ORBITAL/BEACON_PROBE/BEACON_PROBE.csproj" />
   </Folder>
+  <Folder Name="/GUIDELINES/">
+    <Project Path="GUIDELINES_PROBE/GUIDELINES_PROBE.csproj" />
+  </Folder>
 </Solution>

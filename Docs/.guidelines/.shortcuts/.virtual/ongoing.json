@@ -108,6 +108,18 @@
       "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
     },
     {
+      "id": "M3.T3",
+      "title": "Module 3 task 3: GUIDELINES_PROBE refuses a dead link and a guideline out of reach",
+      "state": "review",
+      "who": "agent",
+      "next": "Regent: review the commit on cloud",
+      "where": [
+        "GUIDELINES_PROBE/",
+        "Docs/.guidelines/.decisions/README.md"
+      ],
+      "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
+    },
+    {
       "id": "M3.T4",
       "title": "Module 3 task 4: .gitattributes pins LF for documents and recorded outputs",
       "state": "review",

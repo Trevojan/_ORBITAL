@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!--
+	  _PROBE of the repository's documents, not of an app (ADR-016): it sits at the root,
+	  references no project, and stays when an app is deleted. Tooling comes from
+	  Directory.Build.props (AR25).
+	-->
+
+</Project>

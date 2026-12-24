@@ -46,6 +46,12 @@ number and says what holds now.
 
 ---
 
+## 2026-12-23
+
+| ADR | decision | reason | reversible | supersedes |
+|---|---|---|---|---|
+| **ADR-016** | **The gates on the documents live in `GUIDELINES_PROBE`, one test project at the repository root, outside every app.** It is the one project `AR1`'s app folder does not hold; it references no project, and nothing references it | the Regent's choice, *"New repository-level _PROBE"*, which is also the confirmation `AR9` asks for. The documents belong to no app and every app is deletable, so no app can hold their gate; a script would have been a second toolchain beside `dotnet test` | yes | — |
+
 ## 2026-11-07
 
 | ADR | decision | reason | reversible | supersedes |

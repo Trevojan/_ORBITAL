@@ -11,11 +11,8 @@ machinery every project fills in — [below](#the-plan-files-a-project-fills).
 
 ### 1. Roadmap module 3 — the gates, as `_PROBE` tests
 
-The arrow, the recognisers for the retired forms, the link gate, LF for documents, bUnit.
-
-The material already exists: AutoRpg's arrow probe and recognisers, Glyph's link gate; the
-invariants `AR28` and `AR29` to check. Missing: where the guideline-level gates live — each app
-is deletable, so a repository-level probe is a new project (`AR9`).
+Open: the recognisers for the retired forms, in `GUIDELINES_PROBE` (`ADR-016`), and `AR30` in the
+apps' convention gate once the Regent decides how it reads. The other tasks are built and in review.
 
 ### 2. Roadmap modules 4 to 6
 

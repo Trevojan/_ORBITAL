@@ -27,8 +27,9 @@ inference what is one shortcut away.
 dotnet build _ORBITAL.slnx
 ```
 
-Builds the five apps. Tests run app by app, never through the solution:
-`dotnet test <APP>_ORBITAL/<CONCEPT>_PROBE`. **One step per commit, green at each one.**
+Builds the five apps and `GUIDELINES_PROBE`, the gate on the documents. Tests run probe by probe,
+never through the solution: `dotnet test <APP>_ORBITAL/<CONCEPT>_PROBE` and
+`dotnet test GUIDELINES_PROBE`. **One step per commit, green at each one.**
 
 ## Two constraints that catch every new agent
 

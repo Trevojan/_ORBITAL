@@ -17,7 +17,7 @@
 
 | | |
 |---|---|
-| suite | `dotnet build _ORBITAL.slnx` — green, 21 projects; tests run app by app, below |
+| suite | `dotnet build _ORBITAL.slnx` — green, 22 projects; tests run probe by probe, below |
 | version | **1.2.0.02** — the rule is in [`.changelog/`](../.changelog/README.md) |
 | last milestone | the ladder restated as `M##.D##.T##` with the phases inside every task, and `AR28`, `AR29`, `AR31` born (2026-11-07, [roadmap](../.plan/ROADMAP.md) module 2) |
 | next | roadmap module 3, the gates as `_PROBE` tests; `AR30` waits for the Regent ([`.plan/`](../.plan/README.md)) |
@@ -62,7 +62,7 @@ call.
 | [`.orders/`](../.orders/README.md) | the Orders — the contract that dispatches the work, immutable and numbered, one open at a time |
 | [`.constraints/`](../.constraints/README.md) | what the project **forbids itself** — read before proposing |
 | [`.changelog/`](../.changelog/README.md) | how the version number moves; the record is the root `CHANGELOG.md` |
-| [`.team/`](../.team/TEAM.md) | the roles — PO, DV, QA, DA — and how agents run over the ladder ([`ORCHESTRATION.md`](../.team/ORCHESTRATION.md)) |
+| [`.team/`](../.team/TEAM.md) | the roles — [PO](../.team/PO.md), [DV](../.team/DV.md), [QA](../.team/QA.md), [DA](../.team/DA.md) — and how agents run over the ladder ([`ORCHESTRATION.md`](../.team/ORCHESTRATION.md)) |
 | `.shortcuts/` | this file, and [`.virtual/`](.virtual/README.md) — the agent's first peek: what is ongoing, what is only backlog |
 
 The four in the middle are a cycle, and that is the order to read them in:
@@ -139,6 +139,12 @@ cannot drag an unrelated toolchain into the test run:
 
 ```bash
 dotnet test <APP>_ORBITAL/<CONCEPT>_PROBE
+```
+
+The guidelines have a probe of their own, at the root (`ADR-016`):
+
+```bash
+dotnet test GUIDELINES_PROBE
 ```
 
 Adding a project — only after the confirmation `AR9` requires, as a task of the module that needs it:

@@ -17,7 +17,7 @@ real dependency. Steps and tasks are derived for one module at a time, when it o
 | No inheritance for reuse, the banned names and the prefix register are norms; every norm has an anchor | `AR28`, `AR29`, `AR31` in [`ARCHITECTURE.md`](../.decisions/ARCHITECTURE.md) |
 | "Services accept `I`, never `M`" has no norm, and the five apps break it by design: each service transforms its own immutable model (`MLedger Ingest(MLedger, …)`, `MEnvelope Seal(MEnvelope)`) | `PHASES.md` §6 carried the rule; measured on 2026-11-07 across the five apps' services |
 | Six norms are checked by a machine: `AR3`, `AR4`, `AR5`, `AR8`, `AR28` and `AR29`, in every app's `_PROBE` | module 3, task 1, below; the pattern is AutoRpg's `Seta_aponta_para_dentro` |
-| Nothing checks that a guideline link resolves | Glyph's `link-graph.js` refuses a dead link and a document more than two links from the entry point |
+| `GUIDELINES_PROBE` refuses a dead link and a guideline more than two links from the entry point | module 3, task 3, below; the pattern is Glyph's `link-graph.js` |
 | Every commit warns that LF will become CRLF | `.gitattributes` holds `* text=auto` and nothing else; AutoRpg pins its oracles to LF |
 | The Razor apps have no gate on their markup | AutoRpg adds bUnit to the `_PROBE` tooling for that reason |
 | `PROTOCOL.md` starts only from a briefing | AutoRpg was adopted from an existing codebase by measuring it first |
@@ -66,8 +66,8 @@ invariants, and `AR31` (the prefix register, `R` the record and `Repo` the repos
    per app because every app is independently deletable. *Proof:* a planted violation of each fails it.
 2. **Recognisers** for the retired forms: `DC#` and the Classic paths outside the acts and the attic.
 3. **The link gate**: every internal link resolves, and every guideline is within two links of the
-   entry point. Where it lives is a question for the Regent: each app is deletable, so a
-   repository-level probe is a new project (`AR9`).
+   entry point — **built 2026-12-23, in review**, in `GUIDELINES_PROBE` (`ADR-016`). *Proof:* a
+   planted dead link, and a guideline nothing links to, each fail it.
 4. `.gitattributes` pins LF for documents and recorded outputs — **built 2026-12-22, in review**.
    *Proof:* a clone with `core.eol=crlf` checks every text file out as LF.
 5. bUnit joins the `_PROBE` tooling in `Directory.Build.props`, so the Razor markup has a gate —
