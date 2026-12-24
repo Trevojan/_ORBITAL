@@ -20,14 +20,14 @@ public sealed class STrackingTranslator : ITrackingTranslator
             satellite.State.ToString());
     }
 
-    public RConstellationResponse Describe(MConstellation constellation)
+    public RConstellationResponse Describe(IConstellation constellation)
     {
         ArgumentNullException.ThrowIfNull(constellation);
 
         return new RConstellationResponse(
             constellation.Designator,
             constellation.Health.ToString(),
-            constellation.Count,
+            constellation.Members.Count,
             [.. constellation.Members.Select(Describe)]);
     }
 }

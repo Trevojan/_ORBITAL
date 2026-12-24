@@ -18,5 +18,5 @@ public interface ITrackingTranslator
 {
     RSatelliteResponse Describe(ISatellite satellite);
 
-    RConstellationResponse Describe(MConstellation constellation);
+    RConstellationResponse Describe(IConstellation constellation);
 }
