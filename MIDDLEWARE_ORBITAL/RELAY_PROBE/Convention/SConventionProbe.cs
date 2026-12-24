@@ -102,4 +102,34 @@ public sealed class SConventionProbe
     [Fact]
     public void AR29_every_name_of_this_app_says_a_responsibility() =>
         Assert.Empty(SConvention.SourcesOf(App).SelectMany(file => SConvention.NameBreaches(file.Key, file.Value)));
+
+    private static Dictionary<string, string> Parcels(string service) => new()
+    {
+        ["PARCEL_ENGINE/Label/MLabel.cs"] = "public sealed class MLabel { }",
+        ["PARCEL_ENGINE/Route/MRoute.cs"] = "public sealed class MRoute { }",
+        ["PARCEL_CORE/Parcel/MParcel.cs"] =
+            "public sealed class MParcel { private readonly List<MLabel> _labels; public static MParcel Along(MRoute route) => new(); }",
+        ["PARCEL_CORE/Parcel/SParcel.cs"] = service,
+    };
+
+    [Theory]
+    [InlineData("public sealed class SParcel { public MParcel Send(MParcel parcel, MRoute route) => parcel; }")]
+    [InlineData("public sealed class SParcel { public bool Send(IReadOnlyList<MRoute> routes) => true; }")]
+    [InlineData("public sealed class SParcel { public (int Days, int Cost) Quote((int Id, string Code) key, MRoute route) => (0, 0); }")]
+    [InlineData("public sealed class SParcel { private static T Along<T>(T seed, MRoute route) => seed; }")]
+    [InlineData("public sealed class SParcel(MRoute route) : IParcelOperations { }")]
+    public void AR30_refuses_a_service_that_takes_the_model_of_another_concept(string service) =>
+        Assert.Equal(["AR30 PARCEL_CORE/Parcel/SParcel.cs takes MRoute"], SConvention.SignatureBreaches(Parcels(service)));
+
+    [Theory]
+    [InlineData("public sealed class SParcel { public MParcel Send(MParcel parcel) => parcel; }")]
+    [InlineData("public sealed class SParcel { public MParcel Stick(MParcel parcel, MLabel label) => parcel; }")]
+    [InlineData("public sealed class SParcel { public bool Reaches(MParcel parcel, IRoute route) => true; }")]
+    [InlineData("public sealed class SParcel { public MRoute Plan(IParcel parcel) => MRoute.Named(parcel.Code); }")]
+    public void AR30_accepts_its_own_model_the_ones_it_holds_and_an_interface(string service) =>
+        Assert.Empty(SConvention.SignatureBreaches(Parcels(service)));
+
+    [Fact]
+    public void AR30_no_service_of_this_app_takes_the_model_of_another_concept() =>
+        Assert.Empty(SConvention.SignatureBreaches(SConvention.SourcesOf(App)));
 }

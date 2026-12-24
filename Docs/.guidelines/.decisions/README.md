@@ -46,6 +46,12 @@ number and says what holds now.
 
 ---
 
+## 2026-12-24
+
+| ADR | decision | reason | reversible | supersedes |
+|---|---|---|---|---|
+| **ADR-017** | **A service takes its own concept's `M`, and any `M` that model holds as state; every other concept's model crosses through its `I`.** The norm is `AR30`, an invariant, and every app's `_PROBE` checks it | the Regent's choice, *"Its own M, plus any M it holds"*. Measured on 2026-12-24, a rule of the own `M` alone would refuse `SLedger.Ingest` and `SChannel.Admit`, whose models store what they are given; the one breach of the rule as chosen, the tracking translator, takes `IConstellation` | at a cost: the probes go | — |
+
 ## 2026-12-23
 
 | ADR | decision | reason | reversible | supersedes |

@@ -219,6 +219,13 @@ level of indentation per method.
 **whether** the rule permits it. A threshold constant appearing in a `_CORE` means the rule
 has leaked.
 
+<a id="ar30"></a>
+**AR30.** A service takes the model of its **own** concept, and any model that model holds as
+state — `SLedger` takes an `MLedger`, and the `MMedallion` a ledger records. It **MUST NOT** take
+any other concept's model: that one crosses through its interface. A model held as state is part
+of the concept that holds it, and an interface there would cost a cast or a copy to store it.
+What a service returns is not restricted. Kind: invariant (AR26, `ADR-017`).
+
 ---
 
 ## 3. Method anatomy
@@ -391,6 +398,7 @@ whether it holds.
 - A `_CORE` that references a `_DRIVE` or a `_PANEL` — AR3, AR7.
 - A rule implemented twice so that two answers can disagree — AR17.
 - A model with a public setter — AR14.
+- A service that takes the model of a concept its own model does not hold — AR30.
 - A class that inherits another to reuse its behaviour — AR28.
 - A `Mgr`, a `Helper`, a `Common` — AR29.
 - A concept spread across one file because it was "small" — AR10.

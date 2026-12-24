@@ -11,8 +11,7 @@ machinery every project fills in — [below](#the-plan-files-a-project-fills).
 
 ### 1. Roadmap module 3 — the gates, as `_PROBE` tests
 
-Open: `AR30` in the apps' convention gate, once the Regent decides how it reads. The five tasks are
-otherwise built and in review.
+The five tasks are built and in the Regent's review.
 
 ### 2. Roadmap modules 4 to 6
 
@@ -22,10 +21,9 @@ The adoption path, the template as a source, the expansion candidates — [`ROAD
 
 | | |
 |---|---|
-| AR30 | services accept `I`, never `M` — the five apps' services all take their own model; held until the Regent decides how the norm reads |
 | D10 | what a clone inherits and what it cites — blocks module 5 |
 
-Each is stated in [`ROADMAP.md`](ROADMAP.md) §2.
+It is stated in [`ROADMAP.md`](ROADMAP.md) §2.
 
 ## Put off by decision, not by oversight
 

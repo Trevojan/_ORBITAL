@@ -7,7 +7,7 @@
 > method, and they do not change from project to project. **Of the artefact** is the one each
 > project writes. A clone of this template keeps the three and rewrites the first.
 
-The architecture norms `AR1`–`AR27` are **not repeated here**. They live in
+The architecture norms `AR1`–`AR31` are **not repeated here**. They live in
 [`ARCHITECTURE.md`](../.decisions/ARCHITECTURE.md), and its §8 lists what must never happen; a
 fact in two places is a fact one of whose copies is wrong.
 

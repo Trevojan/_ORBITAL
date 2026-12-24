@@ -5,8 +5,8 @@ namespace VIEW_PROBE.Convention;
 
 /// <summary>
 /// Reads an app's project files and sources, and names every breach of the invariants a
-/// machine can check: AR3, AR4, AR5, AR8, AR28 and AR29. Every app carries its own copy,
-/// because every app is independently deletable.
+/// machine can check: AR3, AR4, AR5, AR8, AR28, AR29 and AR30. Every app carries its own
+/// copy, because every app is independently deletable.
 /// </summary>
 public static partial class SConvention
 {
@@ -125,6 +125,27 @@ public static partial class SConvention
         return [.. names.Distinct().Where(IsBanned).Select(name => $"AR29 {path}: {name}")];
     }
 
+    /// <summary>
+    /// AR30: a service takes its own concept's model, or one its own model holds. Any other
+    /// concept's model reaches it through an interface.
+    /// </summary>
+    public static IReadOnlyList<string> SignatureBreaches(IReadOnlyDictionary<string, string> sources)
+    {
+        var models = sources
+            .Where(file => ModelFile().IsMatch(FileOf(file.Key)))
+            .ToLookup(file => ConceptOf(file.Key), file => CodeOf(file.Value));
+
+        return
+        [
+            .. from file in sources
+               where ServiceFile().IsMatch(FileOf(file.Key)) && !IsProbe(file.Key)
+               let allowed = models[ConceptOf(file.Key)].SelectMany(ModelsWithin).ToHashSet()
+               from taken in ModelsTakenBy(CodeOf(file.Value)).Distinct()
+               where !allowed.Contains(taken)
+               select $"AR30 {file.Key} takes {taken}",
+        ];
+    }
+
     private static IEnumerable<string> FilesOf(DirectoryInfo app, params string[] extensions) =>
         Directory.EnumerateFiles(app.FullName, "*", SearchOption.AllDirectories)
             .Where(file => extensions.Contains(Path.GetExtension(file)))
@@ -163,6 +184,33 @@ public static partial class SConvention
         name.Equals(StrConvention.BannedWhole, StringComparison.Ordinal)
         || NameWord().Matches(name).Any(word =>
             StrConvention.BannedWords.Contains(word.Value, StringComparer.OrdinalIgnoreCase));
+
+    // A concept is a folder (AR10), whichever project of the app the file is in.
+    private static string ConceptOf(string path) => path.Split('\\', '/') is [.., var folder, _] ? folder : "";
+
+    private static string FileOf(string path) => path.Split('\\', '/')[^1];
+
+    private static bool IsProbe(string path) => path.Split('\\', '/')[0].EndsWith("_PROBE", StringComparison.Ordinal);
+
+    /// <summary>The models a model file declares, and the ones they hold as state.</summary>
+    private static IEnumerable<string> ModelsWithin(string code)
+    {
+        var types = TypeDeclaration().Matches(code);
+
+        return types.Select(type => type.Groups["name"].Value)
+            .Concat(types.Where(IsRecord).SelectMany(type => ModelsIn(type.Groups["rest"].Value)))
+            .Concat(HeldState().Matches(code).SelectMany(state => ModelsIn(state.Groups["type"].Value)));
+    }
+
+    /// <summary>The models among the parameters of every method and constructor.</summary>
+    private static IEnumerable<string> ModelsTakenBy(string code) =>
+        TypeDeclaration().Matches(code).Select(type => type.Groups["rest"].Value)
+            .Concat(Signature().Matches(code).Select(method => method.Groups["parameters"].Value))
+            .SelectMany(ModelsIn);
+
+    private static IEnumerable<string> ModelsIn(string text) => ModelName().Matches(text).Select(model => model.Value);
+
+    private static bool IsRecord(Match type) => type.Groups["kind"].Value.StartsWith("record", StringComparison.Ordinal);
 
     /// <summary>The base list of a declaration, without type arguments, parameters or constraints.</summary>
     private static IEnumerable<string> ParentsOf(string rest)
@@ -206,6 +254,23 @@ public static partial class SConvention
 
     [GeneratedRegex("^I[A-Z]")]
     private static partial Regex InterfaceName();
+
+    [GeneratedRegex("^S[A-Z].*\\.cs$")]
+    private static partial Regex ServiceFile();
+
+    [GeneratedRegex("^M[A-Z].*\\.cs$")]
+    private static partial Regex ModelFile();
+
+    [GeneratedRegex(@"\bM[A-Z]\w*")]
+    private static partial Regex ModelName();
+
+    // An instance field or an auto-property; an expression body computes, so it holds nothing.
+    [GeneratedRegex(@"\b(?:public|internal|private|protected)\s+(?!static\b)(?:(?:readonly|required)\s+)*(?<type>[^;={}()]+?)\s+\w+\s*(?:;|=(?!>)|\{\s*get\s*;)")]
+    private static partial Regex HeldState();
+
+    // A return type may be a tuple, and a parameter may carry one nested pair of parentheses.
+    [GeneratedRegex(@"\b(?:public|internal|private|protected)\s(?:\([^()]*\)|[^;={}()])*?\b\w+\s*(?:<[^<>()]*>)?\s*\((?<parameters>(?:[^()]|\([^()]*\))*)\)")]
+    private static partial Regex Signature();
 
     [GeneratedRegex("[A-Z]+(?![a-z])|[A-Z]?[a-z]+")]
     private static partial Regex NameWord();

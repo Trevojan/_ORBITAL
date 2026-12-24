@@ -1,7 +1,7 @@
 {
   "_about": "Work ledger: the first peek on returning to this repository. It points and never copies. Detail lives in .plan/ROADMAP.md.",
   "schema": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "items": [
     {
       "id": "R0-ORPHANS",
@@ -54,11 +54,11 @@
     },
     {
       "id": "M2",
-      "title": "The ladder restated as M##.D##.T## (ADR-008); AR28, AR29, AR31 born; AR30 held for the Regent",
+      "title": "The ladder restated as M##.D##.T## (ADR-008); AR28, AR29, AR31 born",
       "state": "review",
       "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules",
       "who": "agent",
-      "next": "Regent: review; and decide how AR30 reads (ROADMAP §2) before module 3 checks it",
+      "next": "Regent: review",
       "where": [
         "Docs/.guidelines/.decisions/ARCHITECTURE.md",
         "Docs/.guidelines/.plan/PLANNING.md",
@@ -73,7 +73,7 @@
       "title": "The gates as _PROBE tests: the arrow, the recognisers, the link gate, LF, bUnit",
       "state": "review",
       "who": "agent",
-      "next": "Regent: review M3.T1 to M3.T5; AR30 decides whether task 1 grows",
+      "next": "Regent: review M3.T1 to M3.T5",
       "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
     },
     {
@@ -96,10 +96,10 @@
     },
     {
       "id": "M3.T1",
-      "title": "Module 3 task 1: every _PROBE refuses a breach of AR3, AR4, AR5, AR8, AR28 and AR29; AR30 waits for the Regent",
+      "title": "Module 3 task 1: every _PROBE refuses a breach of AR3, AR4, AR5, AR8, AR28, AR29 and AR30",
       "state": "review",
       "who": "agent",
-      "next": "Regent: review the commits on cloud; decide how AR30 reads (ROADMAP §2)",
+      "next": "Regent: review the commits on cloud",
       "where": [
         "API_ORBITAL/SATELLITE_PROBE/Convention/",
         "DATA_ORBITAL/VAULT_PROBE/Convention/",

@@ -20,7 +20,7 @@
 | suite | `dotnet build _ORBITAL.slnx` — green, 22 projects; tests run probe by probe, below |
 | version | **1.2.0.02** — the rule is in [`.changelog/`](../.changelog/README.md) |
 | last milestone | the ladder restated as `M##.D##.T##` with the phases inside every task, and `AR28`, `AR29`, `AR31` born (2026-11-07, [roadmap](../.plan/ROADMAP.md) module 2) |
-| next | roadmap module 3, the gates as `_PROBE` tests; `AR30` waits for the Regent ([`.plan/`](../.plan/README.md)) |
+| next | roadmap module 3, the gates as `_PROBE` tests, is built and in the Regent's review; module 4 follows ([`.plan/`](../.plan/README.md)) |
 
 ## What this is
 

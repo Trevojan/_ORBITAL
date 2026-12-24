@@ -15,8 +15,8 @@ real dependency. Steps and tasks are derived for one module at a time, when it o
 | The guidelines run the Dotted layout, with the decision register, the constraints and the four-digit version | module 1, below; `ADR-007` to `ADR-011` |
 | The ladder is `M##.D##.T##`, with the phases inside every task, and the exemplar is a blueprint | module 2, below; `AR20`, `AR21`, [`BLUEPRINT_M_01.md`](BLUEPRINT_M_01.md) |
 | No inheritance for reuse, the banned names and the prefix register are norms; every norm has an anchor | `AR28`, `AR29`, `AR31` in [`ARCHITECTURE.md`](../.decisions/ARCHITECTURE.md) |
-| "Services accept `I`, never `M`" has no norm, and the five apps break it by design: each service transforms its own immutable model (`MLedger Ingest(MLedger, …)`, `MEnvelope Seal(MEnvelope)`) | `PHASES.md` §6 carried the rule; measured on 2026-11-07 across the five apps' services |
-| Six norms are checked by a machine: `AR3`, `AR4`, `AR5`, `AR8`, `AR28` and `AR29`, in every app's `_PROBE` | module 3, task 1, below; the pattern is AutoRpg's `Seta_aponta_para_dentro` |
+| A service takes its own concept's model, the models that one holds, and every other concept through its `I` | `AR30`, `ADR-017`; measured on 2026-12-24 across the five apps' services |
+| Seven norms are checked by a machine: `AR3`, `AR4`, `AR5`, `AR8`, `AR28`, `AR29` and `AR30`, in every app's `_PROBE` | module 3, task 1, below; the pattern is AutoRpg's `Seta_aponta_para_dentro` |
 | `GUIDELINES_PROBE` refuses a dead link and a guideline more than two links from the entry point | module 3, task 3, below; the pattern is Glyph's `link-graph.js` |
 | Every commit warns that LF will become CRLF | `.gitattributes` holds `* text=auto` and nothing else; AutoRpg pins its oracles to LF |
 | The Razor apps have no gate on their markup | AutoRpg adds bUnit to the `_PROBE` tooling for that reason |
@@ -25,13 +25,12 @@ real dependency. Steps and tasks are derived for one module at a time, when it o
 
 ## 2. Decisions
 
-Answered on 2026-11-07, and recorded in the register: `ADR-004` to `ADR-015`.
+Answered, and recorded in the register: `ADR-004` to `ADR-017`.
 
 Still owed by the Regent:
 
 | | decision | recommendation | blocks |
 |---|---|---|---|
-| AR30 | how "services accept `I`, never `M`" reads, given that every app service takes its own model | narrow it: a service takes its **own** concept's `M` and returns a new one (`AR14`); it **MUST NOT** take another concept's `M` — that crosses through the other concept's `I`. Then it is an invariant the apps already keep | module 3, task 1 |
 | D10 | what a clone inherits and what it cites | a clone keeps `ARCHITECTURE`, `PROTOCOL`, `.team/` and the three method tables of `.constraints/`; starts `.decisions/`, `.orders/`, `.plan/ROADMAP.md` and `CHANGELOG.md` empty; and records in its `.sources/` the template version it started from | module 5 |
 
 ## 3. Modules
@@ -53,7 +52,7 @@ phases; `PROTOCOL` S5–S9, the checklist, the role files, `ORCHESTRATION.md` an
 `M##.D##.T##`. `AR28` (composition, never inheritance) and `AR29` (the banned names) were born as
 invariants, and `AR31` (the prefix register, `R` the record and `Repo` the repository) as a gate.
 `PHASES.md` became generic and folds into `AR20` (`ADR-013`). Every norm carries an anchor,
-`ARCHITECTURE.md#ar28`. Left out: the signature rule, which waits as `AR30` in §2.
+`ARCHITECTURE.md#ar28`.
 
 ### Module 3 — the gates, as `_PROBE` tests
 
@@ -61,9 +60,9 @@ invariants, and `AR31` (the prefix register, `R` the record and `Repo` the repos
 `dotnet test` stays the only toolchain.
 
 1. **The arrow and the invariants**: each app's `_PROBE` reads the `.csproj` files and refuses
-   `AR3`, `AR4`, `AR5` and `AR8`, and reads the sources for `AR28`, `AR29` and, once decided,
-   `AR30` — **built 2026-12-23 without `AR30`, in review**: `Convention/` in every `_PROBE`, one copy
-   per app because every app is independently deletable. *Proof:* a planted violation of each fails it.
+   `AR3`, `AR4`, `AR5` and `AR8`, and reads the sources for `AR28`, `AR29` and `AR30` — **built
+   2026-12-24, in review**: `Convention/` in every `_PROBE`, one copy per app because every app is
+   independently deletable. *Proof:* a planted violation of each fails it.
 2. **Recognisers** for the retired forms: the decision ids before `ADR-009` and the Classic paths,
    outside the acts and the attic — **built 2026-12-23, in review**, in `GUIDELINES_PROBE`. *Proof:*
    a planted form is refused by the name of the one that replaced it.

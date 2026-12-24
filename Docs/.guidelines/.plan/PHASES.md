@@ -121,9 +121,8 @@ appear anywhere.
 only when the intersection has its own name (`AR13`), and reuse is never by inheritance
 (`AR28`).
 
-**Signatures.** Whether a service may take a concrete model as a parameter is open: the five app
-templates' services each take their own model, and the norm that would forbid it waits for the
-Regent ([`ROADMAP.md`](ROADMAP.md) §2, `AR30`).
+**Signatures.** A service takes its own concept's `M`, and any `M` that model holds as state. Every
+other concept's model reaches it through an `I` (`AR30`).
 
 **Cost, stated honestly.** Interface-first pushes the concrete type to runtime, so a
 wrong-behaviour bug requires tracing composition to find which `M` was actually passed. That cost
