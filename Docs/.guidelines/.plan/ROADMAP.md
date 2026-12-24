@@ -40,9 +40,9 @@ Each task is one commit, cites a norm and names its proof (`AR20`).
 
 ### Module 1 — the Dotted layout and the registers — **built 2026-11-07, in review**
 
-`PLAN/`, `DECISIONS/`, `SOURCES/`, `TEAM/` became `.plan/`, `.decisions/`, `.sources/`, `.team/`;
+The four Classic folders became `.plan/`, `.decisions/`, `.sources/` and `.team/` (`ADR-007`);
 `AGENTS.md` became [`.shortcuts/README.md`](../.shortcuts/README.md); `.constraints/`, `.changelog/`,
-`.orders/` and `.history/` were born; `DC1`–`DC3` became `ADR-001`–`ADR-003` in a dated register; the
+`.orders/` and `.history/` were born; the three decisions became `ADR-001`–`ADR-003` in a dated register (`ADR-009`); the
 root `CLAUDE.md` points at the entry; the version moved to `0.1.0.01`.
 
 ### Module 2 — the ladder restated, and the conventions promoted to norms — **built 2026-11-07, in review**
@@ -64,7 +64,9 @@ invariants, and `AR31` (the prefix register, `R` the record and `Repo` the repos
    `AR3`, `AR4`, `AR5` and `AR8`, and reads the sources for `AR28`, `AR29` and, once decided,
    `AR30` — **built 2026-12-23 without `AR30`, in review**: `Convention/` in every `_PROBE`, one copy
    per app because every app is independently deletable. *Proof:* a planted violation of each fails it.
-2. **Recognisers** for the retired forms: `DC#` and the Classic paths outside the acts and the attic.
+2. **Recognisers** for the retired forms: the decision ids before `ADR-009` and the Classic paths,
+   outside the acts and the attic — **built 2026-12-23, in review**, in `GUIDELINES_PROBE`. *Proof:*
+   a planted form is refused by the name of the one that replaced it.
 3. **The link gate**: every internal link resolves, and every guideline is within two links of the
    entry point — **built 2026-12-23, in review**, in `GUIDELINES_PROBE` (`ADR-016`). *Proof:* a
    planted dead link, and a guideline nothing links to, each fail it.

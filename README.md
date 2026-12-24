@@ -12,7 +12,7 @@ templates to start from.
 | `MIDDLEWARE_ORBITAL` | 3 | A relay that carries opaque payloads and references no other app |
 | `DATA_ORBITAL` | 3 | A refinement pipeline over tiered records |
 
-Twenty-two projects, 331 tests, building clean. They are a **starting point, not a demo**:
+Twenty-two projects, 345 tests, building clean. They are a **starting point, not a demo**:
 clone, rename the concepts to your domain, delete what you do not need.
 
 Each app is **independently deletable**. No app references another, so removing three of them

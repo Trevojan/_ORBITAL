@@ -71,7 +71,9 @@
     {
       "id": "M3",
       "title": "The gates as _PROBE tests: the arrow, the recognisers, the link gate, LF, bUnit",
-      "state": "backlog",
+      "state": "review",
+      "who": "agent",
+      "next": "Regent: review M3.T1 to M3.T5; AR30 decides whether task 1 grows",
       "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
     },
     {
@@ -104,6 +106,17 @@
         "DESKTOP_ORBITAL/VIEW_PROBE/Convention/",
         "MIDDLEWARE_ORBITAL/RELAY_PROBE/Convention/",
         "WEB_ORBITAL/BEACON_PROBE/Convention/"
+      ],
+      "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
+    },
+    {
+      "id": "M3.T2",
+      "title": "Module 3 task 2: GUIDELINES_PROBE refuses the retired forms outside the acts and the attic",
+      "state": "review",
+      "who": "agent",
+      "next": "Regent: review the commit on cloud",
+      "where": [
+        "GUIDELINES_PROBE/Retired/"
       ],
       "source": "Docs/.guidelines/.plan/ROADMAP.md#3-modules"
     },

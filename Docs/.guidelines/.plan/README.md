@@ -11,8 +11,8 @@ machinery every project fills in — [below](#the-plan-files-a-project-fills).
 
 ### 1. Roadmap module 3 — the gates, as `_PROBE` tests
 
-Open: the recognisers for the retired forms, in `GUIDELINES_PROBE` (`ADR-016`), and `AR30` in the
-apps' convention gate once the Regent decides how it reads. The other tasks are built and in review.
+Open: `AR30` in the apps' convention gate, once the Regent decides how it reads. The five tasks are
+otherwise built and in review.
 
 ### 2. Roadmap modules 4 to 6
 
